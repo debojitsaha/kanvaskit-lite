@@ -19,6 +19,10 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check:lite": "tsx scripts/check-lite-boundary.ts",
+    "brand:build": "tsx scripts/brand/build-brand.ts",
+    "brand:check": "tsx scripts/brand/build-brand.ts --check",
+    "demo:record": "vite build && tsx scripts/brand/record-demo.ts",
+    "cover:frame": "tsx scripts/brand/frame-cover.ts",
     "prepare": "husky"
   },
   "dependencies": {

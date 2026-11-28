@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/logo-dark.svg" />
+    <img src="docs/media/logo-light.svg" alt="Kanvaskit" width="360" />
+  </picture>
+</p>
+
 # Kanvaskit Lite
 
 Kanvaskit Lite is a free, MIT-licensed starter kit for building a browser image editor (a design canvas) with React 19, TypeScript and Fabric.js 7.
@@ -19,6 +26,7 @@ Kanvaskit Lite is a free, MIT-licensed starter kit for building a browser image 
 - Save and load scenes as versioned JSON
 - Keyboard shortcuts with a replaceable keymap
 - Plugin architecture with a typed command registry
+- System, light and dark themes, remembered per browser, with no flash on load
 
 ## Tech stack
 
@@ -118,16 +126,67 @@ Decision records are in [`docs/adr/`](docs/adr/).
 
 ## Scripts
 
-| Script      | Command          | What it does                           |
-| ----------- | ---------------- | -------------------------------------- |
-| `dev`       | `pnpm dev`       | Start the Vite dev server              |
-| `build`     | `pnpm build`     | Type-check, then build to `dist/`      |
-| `preview`   | `pnpm preview`   | Serve the production build locally     |
-| `typecheck` | `pnpm typecheck` | Run TypeScript without emitting files  |
-| `lint`      | `pnpm lint`      | Run ESLint                             |
-| `format`    | `pnpm format`    | Format the project with Prettier       |
-| `test`      | `pnpm test`      | Run unit and browser tests with Vitest |
-| `test:e2e`  | `pnpm test:e2e`  | Run end-to-end tests with Playwright   |
+| Script        | Command            | What it does                                                                 |
+| ------------- | ------------------ | ---------------------------------------------------------------------------- |
+| `dev`         | `pnpm dev`         | Start the Vite dev server                                                    |
+| `build`       | `pnpm build`       | Type-check, then build to `dist/`                                            |
+| `preview`     | `pnpm preview`     | Serve the production build locally                                           |
+| `typecheck`   | `pnpm typecheck`   | Run TypeScript without emitting files                                        |
+| `lint`        | `pnpm lint`        | Run ESLint                                                                   |
+| `format`      | `pnpm format`      | Format the project with Prettier                                             |
+| `test`        | `pnpm test`        | Run unit and browser tests with Vitest                                       |
+| `test:e2e`    | `pnpm test:e2e`    | Run end-to-end tests with Playwright                                         |
+| `brand:build` | `pnpm brand:build` | Regenerate brand tokens, favicons and logos from `src/brand/brand.config.ts` |
+| `brand:check` | `pnpm brand:check` | Fail if generated brand files are stale (runs in CI)                         |
+| `demo:record` | `pnpm demo:record` | Record the demo video/GIF and the cover screenshot                           |
+
+## Theming and branding
+
+Every brand value (name, links, palette, light and dark theme tokens, logo colours, cover sizes) lives in `src/brand/brand.config.ts`.
+
+To change the brand:
+
+1. Edit `src/brand/brand.config.ts`.
+2. Run `pnpm brand:build`.
+3. Commit the generated files.
+
+What the generator writes:
+
+| Output                             | Contents                                                                       |
+| ---------------------------------- | ------------------------------------------------------------------------------ |
+| `src/brand/generated/tokens.css`   | CSS variables and Tailwind 4 theme tokens                                      |
+| `public/favicon.svg` and PNG icons | Favicon and app icons                                                          |
+| `docs/media/logo-*.svg`            | Logo for the light and dark themes                                             |
+| `<head>` block in `index.html`     | Title, description, theme colour, favicon links and the pre-paint theme script |
+
+`pnpm brand:check` runs in CI. It fails if a generated file is stale or was edited by hand. `pnpm brand:build` also fails if any text colour falls below 4.5:1 contrast.
+
+Using the logo in React:
+
+```tsx
+import { Brand } from '@/brand';
+
+export function Header() {
+  return (
+    <header>
+      <Brand.Logo className="h-6 w-auto" />
+      <Brand.Icon decorative className="size-6" />
+      <Brand.Wordmark />
+      <Brand.Name />
+    </header>
+  );
+}
+```
+
+Theme in React: `useTheme()` returns `{ mode, resolvedTheme, setMode }`. `<ThemeToggle />` is the ready-made System / Light / Dark switch. Tailwind `dark:` variants follow the `data-theme` attribute on `<html>`.
+
+To override a value quickly without running the generator, set any CSS variable from `tokens.css` in your own stylesheet:
+
+```css
+[data-theme='dark'] {
+  --primary: #ff5c8a;
+}
+```
 
 ## Kanvaskit Pro
 

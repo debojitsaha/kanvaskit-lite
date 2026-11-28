@@ -9,6 +9,7 @@ import {
   isArtboardRect,
   updateArtboardRect,
 } from '@/plugins/viewport/artboard';
+import { applyChrome } from '@/plugins/viewport/chrome';
 import { bindPan } from '@/plugins/viewport/pan';
 import { observeContainer } from '@/plugins/viewport/resize';
 import {
@@ -30,6 +31,7 @@ declare module '@/core/commands/types' {
     'viewport.zoomToFit': { args: void; result: number };
     'artboard.resize': { args: { width: number; height: number }; result: Artboard };
     'artboard.setBackground': { args: { color: string }; result: Artboard };
+    'viewport.setChrome': { args: { workspace: string; selection: string }; result: null };
   }
 }
 
@@ -139,6 +141,20 @@ export function createViewportPlugin(): EditorPlugin {
               draft.artboard.background = color;
             });
             return ok(store.getState().artboard);
+          },
+        }),
+        commands.register({
+          id: 'viewport.setChrome',
+          label: 'Set viewport chrome',
+          run: (_context, args) => {
+            const workspace = args.workspace.trim();
+            const selection = args.selection.trim();
+            if (workspace.length === 0 || selection.length === 0) {
+              return createErrorResponse(mErrorCode.CommandFailed, 'Invalid chrome colours');
+            }
+            applyChrome(canvas, { workspace, selection });
+            canvas.requestRenderAll();
+            return ok(null);
           },
         }),
       ];

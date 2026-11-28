@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 250" role="img" aria-label="Kanvaskit">
+<style>:root{--brand-ink:#0D1430;--brand-accent:#5533FF;--brand-dot:#10C0E8}@media (prefers-color-scheme: dark){:root{--brand-ink:#F3F4FA;--brand-accent:#8B78FF;--brand-dot:#10C0E8}}</style>
+<title>Kanvaskit</title>
+<rect x="8" y="8" width="228" height="18" fill="var(--brand-ink)"/>
+<rect x="8" y="8" width="18" height="215" fill="var(--brand-ink)"/>
+<polygon points="228,8 246,8 246,157 228,149" fill="var(--brand-ink)"/>
+<polygon points="8,205 180,205 185,223 8,223" fill="var(--brand-ink)"/>
+<rect x="0" y="0" width="36" height="36" rx="7" fill="var(--brand-accent)"/>
+<rect x="218" y="0" width="36" height="36" rx="7" fill="var(--brand-accent)"/>
+<rect x="0" y="196" width="36" height="36" rx="7" fill="var(--brand-accent)"/>
+<circle cx="171" cy="81" r="33.5" fill="var(--brand-dot)"/>
+<polygon points="106,97 46,186 166,186" fill="var(--brand-accent)" stroke="var(--brand-accent)" stroke-width="10" stroke-linejoin="round"/>
+<polygon points="182,150 272,192 236,205 217,243" fill="var(--brand-ink)" stroke="var(--brand-ink)" stroke-width="9" stroke-linejoin="round"/>
+</svg>

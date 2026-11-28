@@ -11,15 +11,18 @@ Thanks for your interest in Kanvaskit. Issues and pull requests are welcome on t
 
 ## Scripts
 
-| Command          | What it does                                                                                                                                               |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`       | Start the demo app with the Vite dev server.                                                                                                               |
-| `pnpm build`     | Build the app for production.                                                                                                                              |
-| `pnpm typecheck` | Run the TypeScript compiler without emitting files.                                                                                                        |
-| `pnpm lint`      | Run ESLint.                                                                                                                                                |
-| `pnpm format`    | Format the code with Prettier.                                                                                                                             |
-| `pnpm test`      | Run unit tests with Vitest in browser mode, using Playwright Chromium. On the first run, install the browser with `pnpm exec playwright install chromium`. |
-| `pnpm test:e2e`  | Run the end-to-end tests.                                                                                                                                  |
+| Command            | What it does                                                                                                                                               |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`         | Start the demo app with the Vite dev server.                                                                                                               |
+| `pnpm build`       | Build the app for production.                                                                                                                              |
+| `pnpm typecheck`   | Run the TypeScript compiler without emitting files.                                                                                                        |
+| `pnpm lint`        | Run ESLint.                                                                                                                                                |
+| `pnpm format`      | Format the code with Prettier.                                                                                                                             |
+| `pnpm test`        | Run unit tests with Vitest in browser mode, using Playwright Chromium. On the first run, install the browser with `pnpm exec playwright install chromium`. |
+| `pnpm test:e2e`    | Run the end-to-end tests.                                                                                                                                  |
+| `pnpm brand:build` | Regenerate brand tokens, favicons and logos from `src/brand/brand.config.ts`.                                                                              |
+| `pnpm brand:check` | Fail if generated brand files are stale (runs in CI).                                                                                                      |
+| `pnpm demo:record` | Record the demo video/GIF and the cover screenshot.                                                                                                        |
 
 ## Project layout
 
@@ -28,6 +31,7 @@ Thanks for your interest in Kanvaskit. Issues and pull requests are welcome on t
 - `src/react`: React bindings.
 - `src/app`: demo UI.
 - `src/constants`: shared constants.
+- `src/brand`: brand config, Brand component, theme provider and toggle; generated tokens in `src/brand/generated`.
 - `tests/`: test files.
 - `docs/adr/`: architecture decision records.
 
@@ -41,6 +45,7 @@ Layers depend downward only: `core` <- `plugins` <- `react` <- `app`. A module m
 - Module-level constants use an `m` prefix (for example, `mDefaultKeymap`). Local variables and functions do not.
 - Validate external data with Zod.
 - Commands return `Result` values for expected failures instead of throwing.
+- Changing brand colours, logo or links: edit `src/brand/brand.config.ts` and run `pnpm brand:build`. Never edit files under `src/brand/generated/` by hand.
 
 ## Adding a feature
 

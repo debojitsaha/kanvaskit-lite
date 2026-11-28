@@ -5,10 +5,10 @@ import type { Editor } from '@/core';
 
 import { placeOnArtboard } from '@/plugins/objects/place';
 
-export function addRectObject(editor: Editor): string {
-  return placeOnArtboard(editor, new Rect({ ...mDefaultRect }), 'rect');
+export function addRectObject(editor: Editor, fill: string): string {
+  return placeOnArtboard(editor, new Rect({ ...mDefaultRect, fill }), 'rect');
 }
 
-export function addEllipseObject(editor: Editor): string {
-  return placeOnArtboard(editor, new Ellipse({ ...mDefaultEllipse }), 'ellipse');
+export function addEllipseObject(editor: Editor, fill: string): string {
+  return placeOnArtboard(editor, new Ellipse({ ...mDefaultEllipse, fill }), 'ellipse');
 }

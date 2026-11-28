@@ -45,6 +45,9 @@ jobs:
       - name: Format
         run: pnpm format:check
 
+      - name: Brand check
+        run: pnpm brand:check
+
       - name: Unit tests
         run: pnpm test
 

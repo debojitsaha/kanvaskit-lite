@@ -98,6 +98,7 @@ export default defineConfig(
         { type: 'react', pattern: 'src/react/**' },
         { type: 'app', pattern: 'src/app/**' },
         { type: 'constants', pattern: 'src/constants/**' },
+        { type: 'brand', pattern: 'src/brand/**' },
         { type: 'entry', pattern: 'src/main*', partialMatch: false },
       ],
       'import/resolver': {
@@ -136,7 +137,7 @@ export default defineConfig(
               allow: {
                 to: {
                   element: {
-                    types: ['app', 'react', 'core', 'plugins', 'pro', 'constants'],
+                    types: ['app', 'react', 'core', 'plugins', 'pro', 'constants', 'brand'],
                   },
                 },
               },
@@ -148,6 +149,10 @@ export default defineConfig(
             {
               from: { element: { type: 'constants' } },
               allow: { to: { element: { types: ['constants'] } } },
+            },
+            {
+              from: { element: { type: 'brand' } },
+              allow: { to: { element: { types: ['brand', 'constants'] } } },
             },
           ],
         },
@@ -175,7 +180,7 @@ export default defineConfig(
     },
   },
   {
-    files: ['src/react/**/*.{ts,tsx}', 'src/app/**/*.{ts,tsx}'],
+    files: ['src/react/**/*.{ts,tsx}', 'src/app/**/*.{ts,tsx}', 'src/brand/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': [
         'error',

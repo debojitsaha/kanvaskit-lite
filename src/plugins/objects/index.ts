@@ -1,4 +1,9 @@
-import { mMaxImageBytes } from '@/constants/objects';
+import {
+  mDefaultEllipse,
+  mDefaultRect,
+  mDefaultTextStyle,
+  mMaxImageBytes,
+} from '@/constants/objects';
 import { definePlugin, ok, sanitizeUrl, type EditorPlugin } from '@/core';
 
 import { addEllipseObject, addRectObject } from '@/plugins/objects/shapes';
@@ -17,12 +22,25 @@ declare module '@/core/commands/types' {
   }
 }
 
+/** Default fill colours for newly added objects. */
+export interface ObjectFills {
+  text: string;
+  rect: string;
+  ellipse: string;
+}
+
 export interface ObjectsPluginOptions {
   maxImageBytes?: number;
+  fills?: Partial<ObjectFills>;
 }
 
 export function createObjectsPlugin(options: ObjectsPluginOptions = {}): EditorPlugin {
   const maxImageBytes = options.maxImageBytes ?? mMaxImageBytes;
+  const fills: ObjectFills = {
+    text: options.fills?.text ?? mDefaultTextStyle.fill,
+    rect: options.fills?.rect ?? mDefaultRect.fill,
+    ellipse: options.fills?.ellipse ?? mDefaultEllipse.fill,
+  };
 
   return definePlugin({
     name: 'objects',
@@ -31,17 +49,17 @@ export function createObjectsPlugin(options: ObjectsPluginOptions = {}): EditorP
         editor.commands.register({
           id: 'object.addText',
           label: 'Add text',
-          run: (_ctx, args) => ok(addTextObject(editor, args.text)),
+          run: (_ctx, args) => ok(addTextObject(editor, args.text, fills.text)),
         }),
         editor.commands.register({
           id: 'object.addRect',
           label: 'Add rectangle',
-          run: () => ok(addRectObject(editor)),
+          run: () => ok(addRectObject(editor, fills.rect)),
         }),
         editor.commands.register({
           id: 'object.addEllipse',
           label: 'Add ellipse',
-          run: () => ok(addEllipseObject(editor)),
+          run: () => ok(addEllipseObject(editor, fills.ellipse)),
         }),
         editor.commands.register({
           id: 'object.addImageFromUrl',
