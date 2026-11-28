@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-28
+
 ### Added
 
 - Brand system: one config file (`src/brand/brand.config.ts`) and a generator (`pnpm brand:build`) for CSS tokens, favicons, logos and the `<head>` block.
@@ -20,6 +22,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - App header shows the logo.
 - Colour palette moved from `src/app/styles.css` to generated tokens.
 - `src/constants/links.ts` removed. Links are now in `mBrand.links`.
+
+## [1.0.1] - 2026-11-23
+
+### Added
+
+- End-to-end test that checks the header's Website and Pro waitlist links.
+
+### Changed
+
+- README links line includes the website and the Pro waitlist, and the Kanvaskit Pro section links to the waitlist.
+- Demo app header has Website and Pro waitlist links next to the zoom controls.
 
 ## [1.0.0] - 2026-11-22
 
