@@ -11,7 +11,7 @@ Kanvaskit Lite is a free, MIT-licensed starter kit for building a browser image 
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[Live demo](https://debojitsaha.github.io/kanvaskit-lite/) · [Website](https://kanvaskit.netlify.app) · [Pro waitlist](https://tally.so/r/kbNOgR)
+[Live demo](https://debojitsaha.github.io/kanvaskit-lite/) · [Website](https://kanvaskit.netlify.app) · [Pro waitlist](https://tally.so/r/kbNOgR?utm_source=github&utm_medium=readme&utm_campaign=lite-launch)
 
 ![Kanvaskit Lite demo: adding text and shapes, duplicating, grouping, hiding a layer and zooming](docs/media/demo.gif)
 
@@ -192,7 +192,7 @@ To override a value quickly without running the generator, set any CSS variable 
 
 Kanvaskit Pro is a paid edition, coming later. It builds on the same core and adds features for production editors. Examples include templates, more object types, video editing, and an agency license.
 
-[Join the Pro waitlist](https://tally.so/r/kbNOgR) for early-access pricing.
+[Join the Pro waitlist](https://tally.so/r/kbNOgR?utm_source=github&utm_medium=readme&utm_campaign=lite-launch) for early-access pricing.
 
 ## Contributing
 
