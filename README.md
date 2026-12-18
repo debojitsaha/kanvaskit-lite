@@ -11,7 +11,7 @@ Kanvaskit Lite is a free, MIT-licensed starter kit for building a browser image 
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[Live demo](https://debojitsaha.github.io/kanvaskit-lite/) · [Website](https://kanvaskit.netlify.app) · [Pro waitlist](https://tally.so/r/kbNOgR?utm_source=github&utm_medium=readme&utm_campaign=lite-launch)
+[Live demo](https://debojitsaha.github.io/kanvaskit-lite/) · [Website](https://kanvaskit.netlify.app) · [Pro pre-order ($35, ships 31 Jan 2027)](https://debojitx69.gumroad.com/l/lbyuo) · [Pro waitlist](https://tally.so/r/kbNOgR?utm_source=github&utm_medium=readme&utm_campaign=lite-launch)
 
 ![Kanvaskit Lite demo: adding text and shapes, duplicating, grouping, hiding a layer and zooming](docs/media/demo.gif)
 
@@ -190,9 +190,11 @@ To override a value quickly without running the generator, set any CSS variable 
 
 ## Kanvaskit Pro
 
-Kanvaskit Pro is a paid edition, coming later. It builds on the same core and adds features for production editors. Examples include templates, more object types, video editing, and an agency license.
+Kanvaskit Pro is the paid edition. It builds on the same core and adds undo and redo, templates, PDF and SVG export, rich text with Google Fonts, snapping, crop and video editing, with full TypeScript source. An agency license for client work is sold separately.
 
-[Join the Pro waitlist](https://tally.so/r/kbNOgR?utm_source=github&utm_medium=readme&utm_campaign=lite-launch) for early-access pricing.
+Pre-orders are open at $35 (it will be $59 at launch). Pro ships on 31 January 2027, and if it slips past that date every pre-order gets a full refund: [pre-order Kanvaskit Pro](https://debojitx69.gumroad.com/l/lbyuo).
+
+Not ready to buy? [Join the Pro waitlist](https://tally.so/r/kbNOgR?utm_source=github&utm_medium=readme&utm_campaign=lite-launch) to hear when it launches.
 
 ## Contributing
 
